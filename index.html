@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Schumpeter Lab — Creative Destruction Simulator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="kicker">agent-based toy economy</div>
+      <h1>Schumpeter Lab</h1>
+      <p>Innovation, entry, monopoly rents, concentration and creative destruction in one browser simulation.</p>
+    </div>
+    <div class="badge">GitHub Pages ready</div>
+  </header>
+
+  <main>
+    <aside class="panel controls">
+      <h2>Economy</h2>
+
+      <label>Initial firms <span id="nFirmsVal"></span></label>
+      <input id="nFirms" type="range" min="3" max="30" value="10">
+
+      <label>Innovation probability <span id="innovVal"></span></label>
+      <input id="innov" type="range" min="0" max="0.5" step="0.01" value="0.12">
+
+      <label>Innovation strength <span id="innovStrengthVal"></span></label>
+      <input id="innovStrength" type="range" min="0.01" max="0.8" step="0.01" value="0.18">
+
+      <label>Entry probability <span id="entryVal"></span></label>
+      <input id="entry" type="range" min="0" max="0.5" step="0.01" value="0.10">
+
+      <label>Creative destruction <span id="destructionVal"></span></label>
+      <input id="destruction" type="range" min="0.2" max="4" step="0.1" value="1.8">
+
+      <label>Demand growth <span id="growthVal"></span></label>
+      <input id="growth" type="range" min="-0.03" max="0.08" step="0.005" value="0.015">
+
+      <label>Bankruptcy threshold <span id="bankruptcyVal"></span></label>
+      <input id="bankruptcy" type="range" min="-30" max="10" step="1" value="-8">
+
+      <label>Selection pressure <span id="selectionVal"></span></label>
+      <input id="selection" type="range" min="0.5" max="8" step="0.1" value="3.2">
+
+      <div class="buttons">
+        <button id="step">Step 1 year</button>
+        <button id="run" class="primary">Run</button>
+        <button id="reset">Reset</button>
+      </div>
+
+      <div class="preset-row">
+        <button class="preset" data-preset="competitive">Competitive</button>
+        <button class="preset" data-preset="disruption">High disruption</button>
+        <button class="preset" data-preset="stagnation">Stagnation</button>
+      </div>
+
+      <p class="note">This is an illustrative agent-based model, not an empirical forecast.</p>
+    </aside>
+
+    <section class="dashboard">
+      <div class="metrics">
+        <div class="metric"><span>Year</span><strong id="year">0</strong></div>
+        <div class="metric"><span>Active firms</span><strong id="firmCount">0</strong></div>
+        <div class="metric"><span>HHI</span><strong id="hhi">0</strong></div>
+        <div class="metric"><span>Leader share</span><strong id="leaderShare">0%</strong></div>
+        <div class="metric"><span>Mean productivity</span><strong id="productivity">0</strong></div>
+        <div class="metric"><span>Cumulative exits</span><strong id="exits">0</strong></div>
+      </div>
+
+      <div class="chart-grid">
+        <div class="panel chart-card wide">
+          <div class="chart-title"><h2>Structure over time</h2><span>concentration & firm count</span></div>
+          <canvas id="structureChart"></canvas>
+        </div>
+
+        <div class="panel chart-card">
+          <div class="chart-title"><h2>Market shares</h2><span>current year</span></div>
+          <canvas id="shareChart"></canvas>
+        </div>
+
+        <div class="panel chart-card">
+          <div class="chart-title"><h2>Productivity frontier</h2><span>mean vs best firm</span></div>
+          <canvas id="productivityChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bottom-grid">
+        <div class="panel">
+          <div class="section-title">
+            <h2>Firms</h2>
+            <span id="leaderText"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Firm</th><th>Age</th><th>Share</th><th>Productivity</th><th>Quality</th><th>Cash</th><th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="firmTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel log-panel">
+          <div class="section-title"><h2>Creative destruction log</h2><span>latest events</span></div>
+          <div id="eventLog" class="event-log"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Inspired by Schumpeterian competition: temporary rents reward innovation, while superior firms can displace incumbents.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
