@@ -15,24 +15,18 @@ A browser-based toy economy for exploring Schumpeterian competition, innovation 
 - Productivity frontier chart
 - Event log for innovations, entrants and exits
 - Presets for competitive, disruption-heavy and stagnant economies
-- Entirely static: suitable for GitHub Pages
+
+## Things the model does not contain
+- No labour market
+- No strategic R&D decisions
+- No capital accumulation
+- No endogenous demand
+- No credit market
+- No sectoral differentiation
 
 ## Library
 
 The simulator uses **Chart.js** for its charts. The actual economy simulation is written in plain JavaScript.
-
-## Deploy
-
-Upload these four files to your GitHub repository root:
-
-- `index.html`
-- `style.css`
-- `script.js`
-- `README.md`
-
-Then enable:
-
-**Settings → Pages → Deploy from a branch → main → / (root)**
 
 ## Model logic
 
@@ -57,3 +51,12 @@ Every simulated year:
 8. Concentration and productivity statistics are recorded.
 
 The model is designed for intuition and experimentation rather than empirical prediction.
+
+## Future
+- Expose innovation rate parameter
+- Add reproducible random seed
+- Add firm survival histogram
+- Track average firm age
+- Add exportable simulation results
+- Document HHI calculation
+- Add parameter presets based on model assumptions
